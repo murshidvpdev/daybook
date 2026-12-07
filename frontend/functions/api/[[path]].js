@@ -6,14 +6,11 @@
 // one origin (this Pages domain), so the refresh-token cookie stays a normal
 // same-site cookie rather than needing SameSite=None, which iOS Safari
 // treats unreliably for cross-site cookies.
-// Points at the AWS EC2 backend (t3.micro, Elastic IP) + RDS (see
-// ARCHITECTURE.md) — the permanent production backend/database, not a
-// stand-in for render.yaml/DEPLOY.md's Render+Neon path, which is kept as
-// an unused fallback. Deploys automatically on merge to main (deploy-ec2 job
-// in .github/workflows/ci.yml).
+// Points at the self-hosted backend: the Mac, exposed via Tailscale Funnel
+// (see DEPLOY-MAC.md). Deploys are manual there: git pull + docker compose up.
 // Must be a hostname, not a raw IP — Cloudflare's fetch() rejects direct-IP
 // origins with "error code: 1003".
-const BACKEND_ORIGIN = "http://ec2-65-1-218-176.ap-south-1.compute.amazonaws.com";
+const BACKEND_ORIGIN = "https://murshis-macbook-air.tail304f77.ts.net";
 
 export async function onRequest(context) {
   const url = new URL(context.request.url);

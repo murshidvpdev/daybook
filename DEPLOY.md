@@ -1,6 +1,6 @@
 # Deploying Daybook
 
-> **This is the free-tier fallback path, not what's actually live.** Production runs on AWS EC2 + RDS instead of Render + Neon (see [ARCHITECTURE.md §8](ARCHITECTURE.md)) — that deploys automatically via the `deploy-ec2` job in `.github/workflows/ci.yml`, no manual steps below. This guide is kept in case Render/Neon is ever preferred again.
+> **Fallback path only.** Production is self-hosted on a Mac — see [DEPLOY-MAC.md](DEPLOY-MAC.md). Kept in case Render/Neon is ever preferred.
 
 Three pieces, three free-tier hosts: **Neon** (Postgres), **Render** (API), **Cloudflare Pages** (web app). Your existing local data moves over via `pg_dump`/`pg_restore` — same schema, same rows, just relocated.
 
